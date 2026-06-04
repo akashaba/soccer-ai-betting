@@ -1,0 +1,22 @@
+CREATE TABLE head_to_head_features (
+    id                        BIGSERIAL PRIMARY KEY,
+    match_id                  BIGINT NOT NULL REFERENCES matches(id),
+    home_team_id              BIGINT NOT NULL REFERENCES teams(id),
+    away_team_id              BIGINT NOT NULL REFERENCES teams(id),
+    h2h_matches_count         INT,
+    home_team_h2h_wins        INT,
+    away_team_h2h_wins        INT,
+    h2h_draws                 INT,
+    h2h_total_goals           INT,
+    h2h_avg_goals             DECIMAL(5,2),
+    h2h_over_1_5_rate         DECIMAL(5,4),
+    h2h_over_2_5_rate         DECIMAL(5,4),
+    h2h_over_3_5_rate         DECIMAL(5,4),
+    h2h_btts_rate             DECIMAL(5,4),
+    h2h_home_scored_first_rate DECIMAL(5,4),
+    h2h_away_scored_first_rate DECIMAL(5,4),
+    h2h_home_win_by_2_plus_rate DECIMAL(5,4),
+    h2h_away_win_by_2_plus_rate DECIMAL(5,4),
+    created_at                TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_h2h_match UNIQUE (match_id)
+);

@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: soccer-ai-betting
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/soccer_ai}
+    username: ${SPRING_DATASOURCE_USERNAME:soccer_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:soccer_pass}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  ml-service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
+  api-football:
+    key: ${API_FOOTBALL_KEY:}
+    base-url: https://v3.football.api-sports.io
+  football-data:
+    key: ${FOOTBALL_DATA_API_KEY:}
+    base-url: https://api.thestatsapi.com/api
+  historical:
+    csv-path: ${HISTORICAL_CSV_PATH:./data/csv}
+  betting:
+    min-edge: 0.05
+    min-confidence: 0.55
+    max-stake-pct: 0.02
+    starting-bankroll: 1000.00
+  frontend:
+    origin: ${FRONTEND_ORIGIN:http://localhost:3000}
+
+logging:
+  level:
+    com.socceraibet: DEBUG
+    org.springframework.web: INFO
