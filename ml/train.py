@@ -12,7 +12,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, brier_score_loss
 from sklearn.preprocessing import LabelEncoder
 
-DB_URL = os.getenv("DATABASE_URL", "postgresql://socceruser:soccerpass@localhost:5432/socceraibet")
+DB_URL = os.getenv("DATABASE_URL", "postgresql://soccer_user:soccer_pass@localhost:5432/soccer_ai")
 MODELS_DIR = os.path.join(os.path.dirname(__file__), "models")
 
 os.makedirs(MODELS_DIR, exist_ok=True)
@@ -53,10 +53,10 @@ def load_data():
         htf.avg_goals_conceded     AS h_avg_goals_conceded,
         htf.clean_sheets           AS h_clean_sheets,
         htf.failed_to_score        AS h_failed_to_score,
-        htf.over25_rate            AS h_over25_rate,
+        htf.over_2_5_rate          AS h_over25_rate,
         htf.btts_rate              AS h_btts_rate,
         htf.scored_first_rate      AS h_scored_first_rate,
-        htf.win_by2plus_rate       AS h_win_by2plus_rate,
+        htf.win_by_2_plus_rate     AS h_win_by2plus_rate,
         -- away team features
         atf.wins_last10            AS a_wins_last10,
         atf.draws_last10           AS a_draws_last10,
@@ -65,16 +65,16 @@ def load_data():
         atf.avg_goals_conceded     AS a_avg_goals_conceded,
         atf.clean_sheets           AS a_clean_sheets,
         atf.failed_to_score        AS a_failed_to_score,
-        atf.over25_rate            AS a_over25_rate,
+        atf.over_2_5_rate          AS a_over25_rate,
         atf.btts_rate              AS a_btts_rate,
         atf.scored_first_rate      AS a_scored_first_rate,
-        atf.win_by2plus_rate       AS a_win_by2plus_rate,
+        atf.win_by_2_plus_rate     AS a_win_by2plus_rate,
         -- h2h features
         h2h.home_team_h2h_wins     AS h2h_home_wins,
         h2h.away_team_h2h_wins     AS h2h_away_wins,
         h2h.h2h_draws              AS h2h_draws,
         h2h.h2h_avg_goals          AS h2h_avg_goals,
-        h2h.h2h_over25_rate        AS h2h_over25_rate,
+        h2h.h2h_over_2_5_rate      AS h2h_over25_rate,
         h2h.h2h_btts_rate          AS h2h_btts_rate
     FROM matches m
     JOIN team_match_features htf ON htf.match_id = m.id AND htf.team_id = m.home_team_id
@@ -109,7 +109,7 @@ def train_and_save():
     print(f"  Loaded {len(df)} rows")
 
     if len(df) < 100:
-        print("Not enough data to train (need >=100 rows). Run historical import first.")
+        print("Not enough data to train (need >=100 rows). Run historical import, then generate historical features.")
         return
 
     X = df[FEATURE_COLS].fillna(0)

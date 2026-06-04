@@ -72,9 +72,10 @@ After PostgreSQL and the backend are running:
 3. Train ML models:
 
    ```powershell
-   cd ml
-   python train.py
+   docker compose run --rm ml-service python train.py
    ```
+
+   To train from the host instead, use Python 3.11 or 3.12, install `ml/requirements.txt`, and set `DATABASE_URL` if your local database credentials differ from `.env.example`.
 
 4. Confirm the ML service has loaded models:
 
