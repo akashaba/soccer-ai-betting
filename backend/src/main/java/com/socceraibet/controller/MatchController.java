@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -65,10 +66,10 @@ public class MatchController {
         PredictionDto predDto = predRepo.findByMatchId(m.getId())
                 .map(p -> PredictionDto.builder()
                         .matchId(m.getId())
-                        .homeWinProbability(p.getHomeWinProbability())
-                        .drawProbability(p.getDrawProbability())
-                        .awayWinProbability(p.getAwayWinProbability())
-                        .confidence(p.getConfidence())
+                        .homeWinProbability(toDouble(p.getHomeWinProbability()))
+                        .drawProbability(toDouble(p.getDrawProbability()))
+                        .awayWinProbability(toDouble(p.getAwayWinProbability()))
+                        .confidence(toDouble(p.getConfidence()))
                         .modelVersion(p.getModelVersion())
                         .build())
                 .orElse(null);
@@ -101,5 +102,9 @@ public class MatchController {
                 .prediction(predDto)
                 .markets(markets)
                 .build();
+    }
+
+    private Double toDouble(BigDecimal value) {
+        return value == null ? null : value.doubleValue();
     }
 }

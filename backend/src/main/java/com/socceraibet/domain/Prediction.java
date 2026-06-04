@@ -2,6 +2,7 @@ package com.socceraibet.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -15,11 +16,17 @@ public class Prediction {
     @JoinColumn(name = "match_id", unique = true)
     private Match match;
 
-    private Double homeWinProbability;
-    private Double drawProbability;
-    private Double awayWinProbability;
-    private Double confidence;
+    @Column(name = "home_win_probability", precision = 6, scale = 4)
+    private BigDecimal homeWinProbability;
+    @Column(name = "draw_probability", precision = 6, scale = 4)
+    private BigDecimal drawProbability;
+    @Column(name = "away_win_probability", precision = 6, scale = 4)
+    private BigDecimal awayWinProbability;
+    @Column(name = "confidence", precision = 6, scale = 4)
+    private BigDecimal confidence;
+    @Column(name = "model_version")
     private String modelVersion;
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @PrePersist
